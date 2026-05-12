@@ -1,0 +1,32 @@
+stages:
+
+  train_v1:
+    cmd: python scripts/train_v1.py
+    deps:
+      - scripts/train_v1.py
+      - scripts/engine.py
+      - scripts/dataset.py
+      - scripts/s3_utils.py
+      - ai-vs-human-generated-dataset-hw/Train_1
+      - ai-vs-human-generated-dataset-hw/Test_1
+    outs:
+      - saved_models/resnet18_v1.pth
+    metrics:
+      - metrics/test_metrics_v1.json:
+          cache: false
+
+  train_v2:
+    cmd: python scripts/train_v2.py
+    deps:
+      - scripts/train_v2.py
+      - scripts/engine.py
+      - scripts/dataset.py
+      - scripts/s3_utils.py
+      - ai-vs-human-generated-dataset-hw/Train_2
+      - ai-vs-human-generated-dataset-hw/Test_2
+      - saved_models/resnet18_v1.pth   # produced by train_v1 stage
+    outs:
+      - saved_models/resnet18_v2.pth
+    metrics:
+      - metrics/test_metrics_v2.json:
+          cache: false

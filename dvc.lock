@@ -1,0 +1,82 @@
+schema: '2.0'
+stages:
+  train_v1:
+    cmd: python scripts/train_v1.py
+    deps:
+    - path: ai-vs-human-generated-dataset-hw/Test_1
+      hash: md5
+      md5: 62c3780e5c19bc53638a42e202acda77.dir
+      size: 229951307
+      nfiles: 3998
+    - path: ai-vs-human-generated-dataset-hw/Train_1
+      hash: md5
+      md5: be4fba47d09ac1e4ff93610c7ce22370.dir
+      size: 577186450
+      nfiles: 9994
+    - path: scripts/dataset.py
+      hash: md5
+      md5: 57a6e5f7b333ac490a77d5ede314e4db
+      size: 2139
+    - path: scripts/engine.py
+      hash: md5
+      md5: 0132dff8e813493c6a53583f0f1ee493
+      size: 2010
+    - path: scripts/s3_utils.py
+      hash: md5
+      md5: 4c3719e3b050d677cdd087b065669013
+      size: 1374
+    - path: scripts/train_v1.py
+      hash: md5
+      md5: eead886964f25d7426fc7021a03cacca
+      size: 6236
+    outs:
+    - path: metrics/test_metrics_v1.json
+      hash: md5
+      md5: 0ebd92e10d783791297aa3bc1ae0195f
+      size: 162
+    - path: saved_models/resnet18_v1.pth
+      hash: md5
+      md5: 0b5ba76aa4b0177269ed3466b3115ba2
+      size: 44788171
+  train_v2:
+    cmd: python scripts/train_v2.py
+    deps:
+    - path: ai-vs-human-generated-dataset-hw/Test_2
+      hash: md5
+      md5: be5492c21e2dec84056e1599a807ccd1.dir
+      size: 114391042
+      nfiles: 2001
+    - path: ai-vs-human-generated-dataset-hw/Train_2
+      hash: md5
+      md5: cd8edb58d893e35241fdf8fbf6049229.dir
+      size: 229344118
+      nfiles: 3998
+    - path: saved_models/resnet18_v1.pth
+      hash: md5
+      md5: 0b5ba76aa4b0177269ed3466b3115ba2
+      size: 44788171
+    - path: scripts/dataset.py
+      hash: md5
+      md5: 57a6e5f7b333ac490a77d5ede314e4db
+      size: 2139
+    - path: scripts/engine.py
+      hash: md5
+      md5: 0132dff8e813493c6a53583f0f1ee493
+      size: 2010
+    - path: scripts/s3_utils.py
+      hash: md5
+      md5: 4c3719e3b050d677cdd087b065669013
+      size: 1374
+    - path: scripts/train_v2.py
+      hash: md5
+      md5: 966ea9f7b7679666bcab274f86b2d9c4
+      size: 7192
+    outs:
+    - path: metrics/test_metrics_v2.json
+      hash: md5
+      md5: 18bbd5f15c796d3b994c0236aae15480
+      size: 148
+    - path: saved_models/resnet18_v2.pth
+      hash: md5
+      md5: 5f321a4454f5c11ecdacc473c33b6a9b
+      size: 44788171
